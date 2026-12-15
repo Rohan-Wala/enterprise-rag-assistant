@@ -1,0 +1,144 @@
+:root {
+  --bg: #f1f4f7;
+  --surface: #ffffff;
+  --line: #d3dae1;
+  --ink: #16202b;
+  --muted: #55626f;
+  --up: #1c7a4b;
+  --degraded: #94560a;
+  --down: #b3261e;
+  --unknown: #5f6b78;
+  --focus: #1d5fd1;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1318;
+    --surface: #151c23;
+    --line: #28323d;
+    --ink: #e5eaef;
+    --muted: #96a2ae;
+    --up: #4cc38a;
+    --degraded: #e2a63c;
+    --down: #f27b80;
+    --unknown: #8a96a3;
+    --focus: #7aa8ff;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 4rem 1.25rem 3rem;
+}
+
+.product {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.headline {
+  margin: 0 0 2rem;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+
+.services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.service {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 0.25rem 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.service + .service {
+  border-top: 1px solid var(--line);
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  height: 1.5rem;
+}
+
+.dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+/* "Not checked" is hollow so state is never conveyed by colour alone. */
+.state-unknown .dot {
+  background: transparent;
+  border: 2px solid currentColor;
+}
+
+.state-up { color: var(--up); }
+.state-degraded { color: var(--degraded); }
+.state-down { color: var(--down); }
+.state-unknown { color: var(--unknown); }
+
+.service-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.service-detail {
+  margin: 0.125rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.footer {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (max-width: 34rem) {
+  .service {
+    grid-template-columns: 1fr;
+  }
+}
