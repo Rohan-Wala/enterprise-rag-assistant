@@ -51,6 +51,8 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-rag}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-rag}
       OLLAMA_BASE_URL: http://ollama:11434
       OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:1b}
+      OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-2048}
+      OLLAMA_REQUEST_TIMEOUT: ${OLLAMA_REQUEST_TIMEOUT:-120}
       AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?Run `make init` or copy .env.example to .env}
     ports:
       - "127.0.0.1:${AI_PORT:-8000}:8000"

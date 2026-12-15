@@ -41,6 +41,12 @@ export default async function Home() {
         ))}
       </ul>
 
+      <p className="actions">
+        <a className="button" href="/chat">
+          Open chat
+        </a>
+      </p>
+
       <p className="footer">
         Checked at {new Date(status.checkedAt).toLocaleTimeString("en-GB")}.{" "}
         <a href="/">Check again</a>

@@ -28,3 +28,12 @@ This document describes what exists today. It grows with each phase.
 | `GET /health/ready` (FastAPI) | none | Postgres + pgvector and Ollama reachable. `503` if not. A missing model is reported, not fatal. |
 | `GET /internal/ping` (FastAPI) | service token | Verifies the Next.js to FastAPI handshake. |
 | `GET /api/health` (Next.js) | none (dev only) | Aggregated status used by the home page. Gate or remove before public exposure. |
+
+## Phase 1: chat endpoints
+
+| Endpoint | Auth | Meaning |
+| --- | --- | --- |
+| `POST /api/chat` (Next.js) | none yet (session check arrives in Phase 5) | Validates input, forwards to FastAPI with the service token, streams the reply back. |
+| `POST /v1/chat` (FastAPI) | service token | Adds the server-side system prompt, trims history to the budget, streams tokens from the model as Server-Sent Events. |
+
+The model sits behind the `ChatModel` interface in `services/ai/app/llm/`. `OllamaChatModel` is the only implementation today. See [`phase-1-chat.md`](phase-1-chat.md) for the stream format and settings.

@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help init doctor up down logs ps pull-model health web-install web-dev test-ai
+.PHONY: help init doctor up down logs ps pull-model health bench web-install web-dev test-ai
 
 # Defaults to OLLAMA_MODEL from .env. Override: make pull-model MODEL=llama3.2:3b
 MODEL ?= $(or $(shell grep -s '^OLLAMA_MODEL=' .env | cut -d= -f2),llama3.2:1b)
@@ -30,6 +30,9 @@ pull-model: ## Download the Ollama model into the ollama container
 
 health: ## Print the AI service readiness report
 	@curl -sS http://localhost:8000/health/ready | python3 -m json.tool
+
+bench: ## Measure first-token time and tokens/s (ARGS="--runs 5")
+	@python3 scripts/bench_chat.py $(ARGS)
 
 web-install: ## Install web dependencies
 	cd apps/web && npm install

@@ -142,3 +142,186 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- shared controls ---------- */
+
+.link {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.button:focus-visible,
+.field:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.actions {
+  margin: 1.5rem 0 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- chat ---------- */
+
+.chat-page {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.chat-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.chat-nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+
+.chat-nav .button {
+  padding: 0.35rem 0.8rem;
+}
+
+.log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem 0 2rem;
+}
+
+.empty {
+  margin: 2rem 0;
+  color: var(--muted);
+  max-width: 34rem;
+}
+
+.turn {
+  max-width: 100%;
+}
+
+.turn-text,
+.waiting {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.waiting {
+  color: var(--muted);
+}
+
+.turn-user {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 0.6rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 4px 12px;
+}
+
+.turn-meta {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.error {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--down);
+  border-radius: 8px;
+  color: var(--down);
+}
+
+.error p {
+  margin: 0 0 0.5rem;
+}
+
+.error p:last-child {
+  margin-bottom: 0;
+}
+
+.composer {
+  position: sticky;
+  bottom: 0;
+  padding: 0.75rem 0 1.25rem;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.composer-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+  max-height: 10rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  resize: none;
+  field-sizing: content; /* grows with the text where supported */
+}
+
+.composer-row .button {
+  flex: none;
+}

@@ -1,5 +1,7 @@
 import "server-only";
 
+import { AI_TOKEN, AI_URL } from "@/lib/ai-config";
+
 export type ServiceState = "up" | "degraded" | "down" | "unknown";
 
 export interface ServiceStatus {
@@ -25,8 +27,6 @@ interface ReadyBody {
   };
 }
 
-const AI_URL = process.env.AI_SERVICE_URL ?? "http://localhost:8000";
-const TOKEN = process.env.AI_SERVICE_TOKEN ?? "";
 const TIMEOUT_MS = 4000;
 
 // All calls to FastAPI go through the Next.js server. The browser never sees
@@ -35,7 +35,7 @@ function callAi(path: string, withToken = false): Promise<Response> {
   return fetch(`${AI_URL}${path}`, {
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS),
-    headers: withToken ? { Authorization: `Bearer ${TOKEN}` } : undefined,
+    headers: withToken ? { Authorization: `Bearer ${AI_TOKEN}` } : undefined,
   });
 }
 
