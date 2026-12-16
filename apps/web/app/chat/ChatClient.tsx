@@ -31,10 +31,7 @@ function statsLine(stats: ChatStats): string {
   const parts: string[] = [];
   const first = formatSeconds(stats.ttft_ms);
   if (first) parts.push(`First token in ${first}`);
-  if (stats.tokens_per_second)
-    parts.push(`${stats.tokens_per_second} tokens/s`);
-  if (stats.prompt_tokens) parts.push(`${stats.prompt_tokens} prompt tokens`);
-  if (stats.load_ms) parts.push(`model load ${formatSeconds(stats.load_ms)}`);
+  if (stats.tokens_per_second) parts.push(`${stats.tokens_per_second} tokens/s`);
   return parts.length ? parts.join(", ") + "." : "";
 }
 
@@ -54,10 +51,7 @@ export default function ChatClient() {
   // Follow the reply as it grows, unless the person has scrolled up to read.
   useEffect(() => {
     const onScroll = () => {
-      const distance =
-        document.documentElement.scrollHeight -
-        window.scrollY -
-        window.innerHeight;
+      const distance = document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
       stickToBottom.current = distance < 160;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -65,8 +59,7 @@ export default function ChatClient() {
   }, []);
 
   useEffect(() => {
-    if (stickToBottom.current)
-      bottomRef.current?.scrollIntoView({ block: "end" });
+    if (stickToBottom.current) bottomRef.current?.scrollIntoView({ block: "end" });
   }, [turns]);
 
   // Leaving the page cancels any reply in progress.
@@ -83,17 +76,13 @@ export default function ChatClient() {
     setTurns([...history, { id: replyId, role: "assistant", content: "" }]);
 
     const patchReply = (update: (turn: Turn) => Turn) =>
-      setTurns((current) =>
-        current.map((t) => (t.id === replyId ? update(t) : t)),
-      );
+      setTurns((current) => current.map((t) => (t.id === replyId ? update(t) : t)));
 
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: history.map(({ role, content }) => ({ role, content })),
-        }),
+        body: JSON.stringify({ messages: history.map(({ role, content }) => ({ role, content })) }),
         signal: controller.signal,
       });
       if (!res.ok || !res.body) throw new Error(await errorFromResponse(res));
@@ -116,9 +105,7 @@ export default function ChatClient() {
       }
     } finally {
       // Drop an empty reply bubble (error or stop before the first token).
-      setTurns((current) =>
-        current.filter((t) => !(t.id === replyId && t.content === "")),
-      );
+      setTurns((current) => current.filter((t) => !(t.id === replyId && t.content === "")));
       setPhase("idle");
       abortRef.current = null;
     }
@@ -128,15 +115,11 @@ export default function ChatClient() {
     const text = draft.trim();
     if (!text || busy) return;
     setDraft("");
-    void streamReply([
-      ...turns,
-      { id: nextId.current++, role: "user", content: text },
-    ]);
+    void streamReply([...turns, { id: nextId.current++, role: "user", content: text }]);
   }
 
   function retry() {
-    if (busy || turns.length === 0 || turns[turns.length - 1].role !== "user")
-      return;
+    if (busy || turns.length === 0 || turns[turns.length - 1].role !== "user") return;
     void streamReply(turns);
   }
 
@@ -147,26 +130,20 @@ export default function ChatClient() {
     setDraft("");
   }
 
-  const canRetry =
-    !busy &&
-    error !== null &&
-    turns.length > 0 &&
-    turns[turns.length - 1].role === "user";
+  const canRetry = !busy && error !== null && turns.length > 0 && turns[turns.length - 1].role === "user";
 
   return (
     <div className="chat-page">
       <header className="chat-head">
         <h1 className="chat-title">Chat</h1>
         <nav className="chat-nav">
+          <a className="link" href="/documents">
+            Documents
+          </a>
           <a className="link" href="/">
             Stack status
           </a>
-          <button
-            type="button"
-            className="button button-quiet"
-            onClick={newChat}
-            disabled={turns.length === 0 && !busy}
-          >
+          <button type="button" className="button button-quiet" onClick={newChat} disabled={turns.length === 0 && !busy}>
             New chat
           </button>
         </nav>
@@ -175,18 +152,12 @@ export default function ChatClient() {
       <div className="log" role="log" aria-live="polite" aria-busy={busy}>
         {turns.length === 0 && !busy && (
           <p className="empty">
-            Ask anything. The model runs on this machine, so the first reply
-            after a pause takes longer while it loads.
+            Ask anything. The model runs on this machine, so the first reply after a pause takes longer while it loads.
           </p>
         )}
 
         {turns.map((turn) => (
-          <article
-            key={turn.id}
-            className={
-              turn.role === "user" ? "turn turn-user" : "turn turn-assistant"
-            }
-          >
+          <article key={turn.id} className={turn.role === "user" ? "turn turn-user" : "turn turn-assistant"}>
             {turn.role === "assistant" && turn.content === "" ? (
               <p className="waiting">Waiting for the model…</p>
             ) : (
@@ -201,11 +172,7 @@ export default function ChatClient() {
           <div className="error" role="alert">
             <p>{error}</p>
             {canRetry && (
-              <button
-                type="button"
-                className="button button-quiet"
-                onClick={retry}
-              >
+              <button type="button" className="button button-quiet" onClick={retry}>
                 Try again
               </button>
             )}
@@ -228,31 +195,18 @@ export default function ChatClient() {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => {
-              if (
-                e.key === "Enter" &&
-                !e.shiftKey &&
-                !e.nativeEvent.isComposing
-              ) {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 send();
               }
             }}
           />
           {busy ? (
-            <button
-              type="button"
-              className="button"
-              onClick={() => abortRef.current?.abort()}
-            >
+            <button type="button" className="button" onClick={() => abortRef.current?.abort()}>
               Stop
             </button>
           ) : (
-            <button
-              type="button"
-              className="button"
-              onClick={send}
-              disabled={draft.trim() === ""}
-            >
+            <button type="button" className="button" onClick={send} disabled={draft.trim() === ""}>
               Send
             </button>
           )}

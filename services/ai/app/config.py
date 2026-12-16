@@ -16,8 +16,15 @@ class Settings(BaseSettings):
     # Seconds to wait for each chunk from Ollama. The first chunk includes model loading.
     ollama_request_timeout: float = 120.0
     # Character budget for conversation history sent to the model (about 4 chars per token).
-    chat_max_input_chars: int = 4000
+    chat_max_input_chars: int = 6000
     chat_default_max_tokens: int = 512
+
+    # --- documents (Phase 2) ---
+    # Original uploads live here, under <org_id>/<document_id>. Never under the user's filename.
+    storage_dir: str = "./storage"
+    max_upload_mb: int = 20
+    max_pdf_pages: int = 500
+    max_extracted_chars: int = 5_000_000
     # Shared secret that the Next.js server sends as "Authorization: Bearer <token>".
     # Empty means "not configured": protected endpoints refuse every request.
     ai_service_token: str = ""

@@ -50,37 +50,37 @@ make health   # readiness report from the AI service
 
 Run `make help` for the full list.
 
-| Command | What it does |
-| --- | --- |
-| `make init` | Generate `.env` and `apps/web/.env.local` (never overwrites) |
-| `make doctor` | Read-only check of RAM, disk, ports and tools |
-| `make up` / `make down` | Start / stop the stack (data and models persist) |
-| `make logs` | Follow logs |
-| `make pull-model MODEL=llama3.2:3b` | Download another model |
-| `make test-ai` | Run AI service tests in a local virtualenv |
+| Command                             | What it does                                                 |
+| ----------------------------------- | ------------------------------------------------------------ |
+| `make init`                         | Generate `.env` and `apps/web/.env.local` (never overwrites) |
+| `make doctor`                       | Read-only check of RAM, disk, ports and tools                |
+| `make up` / `make down`             | Start / stop the stack (data and models persist)             |
+| `make logs`                         | Follow logs                                                  |
+| `make pull-model MODEL=llama3.2:3b` | Download another model                                       |
+| `make test-ai`                      | Run AI service tests in a local virtualenv                   |
 
 To wipe everything, including the database and downloaded models: `docker compose down -v`.
 
 ## Configuration
 
-| File | Purpose |
-| --- | --- |
-| `.env` | Compose settings: database credentials, service token, model, memory cap |
-| `apps/web/.env.local` | Next.js server settings: `AI_SERVICE_URL`, `AI_SERVICE_TOKEN` |
+| File                  | Purpose                                                                  |
+| --------------------- | ------------------------------------------------------------------------ |
+| `.env`                | Compose settings: database credentials, service token, model, memory cap |
+| `apps/web/.env.local` | Next.js server settings: `AI_SERVICE_URL`, `AI_SERVICE_TOKEN`            |
 
 `AI_SERVICE_TOKEN` must be identical in both files. `make init` takes care of this.
 
 ## Troubleshooting
 
-| Symptom | Likely cause and fix |
-| --- | --- |
-| `POSTGRES_PASSWORD` or `AI_SERVICE_TOKEN` error from compose | No `.env` yet. Run `make init`. |
-| "AI service: Down" on the page | Stack not running (`make up`), or `AI_SERVICE_URL` is wrong in `.env.local`. |
-| "Service token: Down, token rejected" | `AI_SERVICE_TOKEN` differs between `.env` and `apps/web/.env.local`. Make them equal and restart `make web-dev`. |
-| "Ollama: Needs attention" | The model is not downloaded. Run `make pull-model`. |
-| Port already in use | Another service holds 3000, 8000, 5432 or 11434. Change the `*_PORT` values in `.env`. |
-| Ollama container is killed | It hit `OLLAMA_MEM_LIMIT`. Use a smaller model or close other apps. |
-| Changed the Postgres password after first start | The volume keeps the old one. Run `docker compose down -v` and start again. |
+| Symptom                                                      | Likely cause and fix                                                                                             |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `POSTGRES_PASSWORD` or `AI_SERVICE_TOKEN` error from compose | No `.env` yet. Run `make init`.                                                                                  |
+| "AI service: Down" on the page                               | Stack not running (`make up`), or `AI_SERVICE_URL` is wrong in `.env.local`.                                     |
+| "Service token: Down, token rejected"                        | `AI_SERVICE_TOKEN` differs between `.env` and `apps/web/.env.local`. Make them equal and restart `make web-dev`. |
+| "Ollama: Needs attention"                                    | The model is not downloaded. Run `make pull-model`.                                                              |
+| Port already in use                                          | Another service holds 3000, 8000, 5432 or 11434. Change the `*_PORT` values in `.env`.                           |
+| Ollama container is killed                                   | It hit `OLLAMA_MEM_LIMIT`. Use a smaller model or close other apps.                                              |
+| Changed the Postgres password after first start              | The volume keeps the old one. Run `docker compose down -v` and start again.                                      |
 
 ## Repository layout
 
@@ -97,8 +97,8 @@ scripts/               init-env.sh, doctor.sh
 ## Roadmap
 
 - [x] Phase 0: Setup, Compose, health checks
-- [ ] Phase 1: LLM chat (streaming)
-- [ ] Phase 2: Document upload and extraction
+- [x] Phase 1: LLM chat (streaming)
+- [x] Phase 2: Document upload and extraction
 - [ ] Phase 3: Embeddings and vector search
 - [ ] Phase 4: Basic RAG with citations
 - [ ] Phase 5: Tenancy, roles and permissions

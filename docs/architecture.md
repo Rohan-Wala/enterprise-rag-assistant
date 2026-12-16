@@ -37,3 +37,13 @@ This document describes what exists today. It grows with each phase.
 | `POST /v1/chat` (FastAPI) | service token | Adds the server-side system prompt, trims history to the budget, streams tokens from the model as Server-Sent Events. |
 
 The model sits behind the `ChatModel` interface in `services/ai/app/llm/`. `OllamaChatModel` is the only implementation today. See [`phase-1-chat.md`](phase-1-chat.md) for the stream format and settings.
+
+## Phase 2: documents
+
+| Endpoint | Auth | Meaning |
+| --- | --- | --- |
+| `/api/documents...` (Next.js) | none yet (session check arrives in Phase 5) | Validates uploads, adds the service token and tenant identity, forwards to FastAPI. |
+| `/v1/documents...` (FastAPI) | service token + `X-Org-Id` / `X-User-Id` | Upload, list, read, delete, reprocess. Every query is filtered by organization. |
+
+New components: the `uploads` Docker volume (original files, keyed `<org_id>/<document_id>`), the `documents` and `document_segments` tables, and a background task that extracts text. See [`phase-2-documents.md`](phase-2-documents.md), [`data-model.md`](data-model.md) and [`decisions/0003-schema-ownership-and-migrations.md`](decisions/0003-schema-ownership-and-migrations.md).
+

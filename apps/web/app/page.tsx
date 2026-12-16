@@ -45,6 +45,10 @@ export default async function Home() {
         <a className="button" href="/chat">
           Open chat
         </a>
+        {" "}
+        <a className="button button-quiet" href="/documents">
+          Manage documents
+        </a>
       </p>
 
       <p className="footer">

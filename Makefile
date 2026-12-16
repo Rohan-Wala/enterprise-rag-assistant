@@ -40,5 +40,5 @@ web-install: ## Install web dependencies
 web-dev: ## Run the Next.js dev server on http://localhost:3000
 	cd apps/web && npm run dev
 
-test-ai: ## Run AI service tests in a local virtualenv
-	cd services/ai && python3 -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt && .venv/bin/pytest -q
+test-ai: ## Run AI service tests (database tests run if Postgres is up)
+	cd services/ai && python3 -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt && TEST_DATABASE_URL="$$(../../scripts/test-db-url.sh)" .venv/bin/pytest -q

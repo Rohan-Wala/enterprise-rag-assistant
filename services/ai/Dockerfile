@@ -10,8 +10,14 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt
 
 COPY app ./app
+COPY migrations ./migrations
 
-RUN useradd --system --no-create-home app
+# The storage directory must exist and belong to the app user before a volume is mounted
+# on it: Docker copies that ownership into a new named volume.
+RUN useradd --system --no-create-home app \
+    && mkdir -p /data/storage \
+    && chown -R app:app /data
+
 USER app
 
 EXPOSE 8000

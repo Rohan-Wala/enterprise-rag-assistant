@@ -53,12 +53,15 @@ services:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:1b}
       OLLAMA_NUM_CTX: ${OLLAMA_NUM_CTX:-2048}
       OLLAMA_REQUEST_TIMEOUT: ${OLLAMA_REQUEST_TIMEOUT:-120}
+      STORAGE_DIR: /data/storage
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
       AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?Run `make init` or copy .env.example to .env}
     ports:
       - "127.0.0.1:${AI_PORT:-8000}:8000"
     volumes:
       # Dev convenience: edit code on the host, uvicorn reloads inside the container.
       - ./services/ai/app:/srv/app:ro
+      - uploads:/data/storage
     command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
     depends_on:
       postgres:
@@ -69,7 +72,7 @@ services:
       timeout: 5s
       retries: 6
       start_period: 5s
-    mem_limit: 512m
+    mem_limit: 768m
 
   # Not started by default (Phase 7). Enable with: docker compose --profile queue up -d redis
   redis:
@@ -89,3 +92,4 @@ services:
 volumes:
   pgdata:
   ollama:
+  uploads:
