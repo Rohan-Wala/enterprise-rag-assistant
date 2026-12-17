@@ -47,6 +47,18 @@ def make_encrypted_pdf(page_texts: list[str], password: str = "secret") -> bytes
     return buffer.getvalue()
 
 
+def make_restricted_pdf(page_texts: list[str]) -> bytes:
+    """Opens without a password but is AES-encrypted with an owner password, like many
+    government and corporate PDFs that forbid copying or editing."""
+    from pypdf import PdfReader, PdfWriter
+
+    writer = PdfWriter(clone_from=PdfReader(io.BytesIO(make_pdf(page_texts))))
+    writer.encrypt(user_password="", owner_password="owner-secret", algorithm="AES-128")
+    buffer = io.BytesIO()
+    writer.write(buffer)
+    return buffer.getvalue()
+
+
 def make_docx(path, *, title: str | None = None) -> None:
     """Write a small DOCX: a title, two headed sections and a table."""
     import docx

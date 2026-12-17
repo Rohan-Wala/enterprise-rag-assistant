@@ -6,7 +6,7 @@ from app.documents.extract import (
     extract,
     split_long,
 )
-from tests.helpers import make_docx, make_encrypted_pdf, make_pdf
+from tests.helpers import make_docx, make_encrypted_pdf, make_pdf, make_restricted_pdf
 
 
 def write(tmp_path, name, content: bytes):
@@ -109,6 +109,16 @@ def test_damaged_pdf_gives_a_friendly_error(tmp_path):
 def test_password_protected_pdf_is_reported(tmp_path):
     with pytest.raises(ExtractionError, match="password"):
         extract(write(tmp_path, "a.pdf", make_encrypted_pdf(["Secret text"])), "pdf")
+
+
+def test_aes_encrypted_pdf_that_opens_without_a_password_is_extracted(tmp_path):
+    path = write(tmp_path, "a.pdf", make_restricted_pdf(["Hello page one", "Second page text"]))
+
+    result = extract(path, "pdf")
+
+    assert result.page_count == 2
+    assert "Hello page one" in result.segments[0].text
+    assert "Second page text" in result.segments[1].text
 
 
 def test_pdf_page_limit(tmp_path):

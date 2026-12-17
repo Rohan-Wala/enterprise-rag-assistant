@@ -36,6 +36,8 @@ Errors: `400` empty file, `404` not found (also for another organization's docum
 
 Failures are reported in plain language: scanned PDF (no text layer, OCR is not supported), password-protected PDF, damaged file, too many pages, too much text, not UTF-8.
 
+PDF encryption: many PDFs are "encrypted" only to set permissions (no copying, no editing) and open without a password. These are read using the empty password, which needs the `cryptography` package (pinned in `requirements.txt`). The permission flags themselves are **not enforced**, so only upload documents you are allowed to index. A PDF that needs a real password fails with "password-protected".
+
 ## Settings
 
 | Variable | Default | Meaning |
@@ -66,6 +68,8 @@ Failures are reported in plain language: scanned PDF (no text layer, OCR is not 
 
 ## Known limitations
 
+- **Image-only PDFs fail.** A PDF whose pages are pictures has no text to read and needs OCR, which is not built. This includes PDFs made by "printing" another PDF to PDF from a browser's viewer, which often rasterizes every page. Upload the original file instead.
+- **Table structure is flattened.** `pypdf` keeps reading order and every number, one table row per line, but loses the grid. Column headers end up on their own lines, and empty cells disappear, so a row such as `Staff costs (200,000) (150,000)` no longer says which year each figure belongs to. Retrieval can still find these rows. Answers that depend on the column are the risk, and Phase 6 evaluation should include table questions.
 - `pypdf` reads text in content-stream order. Multi-column pages, tables and unusual fonts can come out in the wrong order or with odd spacing. Phase 6 evaluation will show whether this matters.
 - Processing is a background task inside the API process, not a queue. Phase 7 moves it to a worker with retries.
 - Extraction cannot be cancelled once started.

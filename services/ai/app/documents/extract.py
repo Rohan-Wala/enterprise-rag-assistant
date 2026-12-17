@@ -89,15 +89,28 @@ def _short_title(value: object) -> str | None:
 # ---------------------------------------------------------------- PDF
 
 
+def _is_missing_dependency(exc: Exception) -> bool:
+    # pypdf raises DependencyError when an optional library (cryptography) is needed but absent.
+    return type(exc).__name__ == "DependencyError"
+
+
+def _unsupported_encryption() -> ExtractionError:
+    return ExtractionError("This PDF uses an encryption method this server cannot read.")
+
+
 def _extract_pdf(path: Path, max_pages: int) -> Extracted:
     from pypdf import PdfReader
 
     try:
         reader = PdfReader(str(path))
         if reader.is_encrypted:
+            # Many PDFs are "encrypted" only to set permissions (no copying, no editing). They open
+            # with an empty password, so that is what we try. Permission flags are not enforced.
             try:
-                unlocked = reader.decrypt("")  # many PDFs are "encrypted" with an empty password
-            except Exception:
+                unlocked = reader.decrypt("")
+            except Exception as exc:
+                if _is_missing_dependency(exc):
+                    raise _unsupported_encryption() from exc
                 unlocked = 0
             if not unlocked:
                 raise ExtractionError("This PDF is password-protected.")
@@ -116,11 +129,14 @@ def _extract_pdf(path: Path, max_pages: int) -> Extracted:
         raise
     except Exception as exc:
         logger.warning("PDF could not be parsed: %s", type(exc).__name__)
+        if _is_missing_dependency(exc):
+            raise _unsupported_encryption() from exc
         raise ExtractionError("Could not read this PDF. The file may be damaged.") from exc
 
     if not segments:
         raise ExtractionError(
-            "No text could be extracted. This looks like a scanned PDF, and OCR is not supported yet."
+            "No text could be extracted. This looks like a scanned or image-only PDF, and OCR is "
+            "not supported yet. If you made it by printing another PDF to PDF, upload the original."
         )
     return Extracted(title=title, page_count=page_count, segments=segments)
 
